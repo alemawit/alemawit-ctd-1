@@ -76,7 +76,7 @@ if (messageList.children.length === 0) {
 //using get request to fetch the data from the GitHub API
 
 fetch("https://api.github.com/users/alemawit/repos" , {
-    Method: "GET",
+    method: "GET",
 })
   .then((response) => response.json())
   .then((data) => {
