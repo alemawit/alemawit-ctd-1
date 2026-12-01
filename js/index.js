@@ -72,4 +72,26 @@ if (messageList.children.length === 0) {
 } else {
   messageSection.style.display = "block";
 }
+//fetch API
+//using get request to fetch the data from the GitHub API
 
+fetch("https://api.github.com/users/alemawit/repos" , {
+    Method: "GET",
+})
+  .then((response) => response.json())
+  .then((data) => {
+    //parse the data
+    const repositories = data;
+    console.log(repositories);
+    const projectSection = document.getElementById("Projects");
+    const projectList = projectSection.querySelector("ul");
+    for (let i = 0; i < repositories.length; i++) {
+      const project = document.createElement("li");
+      project.innerText = repositories[i].name;
+      projectList.appendChild(project);
+    }
+
+  })
+  .catch((error) => {
+    console.error("Error fetching GitHub projects:", error);
+  });
