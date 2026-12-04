@@ -137,3 +137,24 @@ h2 {
 #LeaveAMessage button:hover {
     background-color: #0059ff;
 }
+/* styling the projects section */
+#Projects {
+    background-color: #f9f9f9;
+    padding: 20px;
+    margin: 20px 0;
+}
+/* flex in 3 columns */
+#Projects ul {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    column-gap: 20px;
+    row-gap: 15px;
+    list-style: none;
+    padding: 0;
+}
+/* media queries */
+@media (max-width: 768px) {
+    #Projects ul {
+        grid-template-columns: repeat(1, 1fr);
+    }
+}
