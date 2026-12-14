@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="css/api.css">
+</head>
+
+<body>
+
+    <nav>
+        <a href="index.html" class="back-link">Back to Portfolio</a>
+    </nav>
+    <!-- Weather Data -->
+    <section id="weather">
+        <h2>Weather Dashboard</h2>
+    
+        <div class="weather-buttons">
+            <button id="forecastBtn">Weather Forecast</button>
+            <button id="airQualityBtn">Air Quality</button>
+            <button id="historicalBtn">Historical Weather</button>
+            <button id="elevationBtn">Elevation</button>
+        </div>
+        <div id="historicalDateContainer">
+            <label for="historicalDate">Choose a historical date:</label>
+            <input type="date" id="historicalDate">
+        </div>
+    
+        <h3 id="weatherTitle"></h3>
+    
+        <ul id="weatherList"></ul>
+    
+        <p id="errorMessage"></p>
+    </section>
+
+
+
+    <script src="js/api.js"></script>
+</body>
+
+</html>
