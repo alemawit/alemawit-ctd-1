@@ -6,99 +6,192 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Alemawit Woldu Portfolio</title>
     <link rel="stylesheet" href="css/index.css">
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    
 </head>
 
 <body>
     <header>
         <nav id="header-nav">
-            <ul>
+            <button id="menu-toggle" aria-label="Open navigation menu" aria-expanded="false">
+                                <i class="fa-solid fa-bars"></i>
+            </button>
+            <ul id="nav-links">
                 <li><a href="#About">About</a></li>
                 <li><a href="#Experience">Experience</a></li>
-                <li><a href="#Connect">Connect</a></li>
+                <li><a href="#Education">Education</a></li>
                 <li><a href="#Skills">Skills</a></li>
                 <li><a href="#Projects">Projects</a></li>
+                <li><a href="#Connect">Connect</a></li>
                 <li><a href="#LeaveAMessage">Leave a Message</a></li>
                 <li><a href="api.html">Open API</a></li>
             </ul>
+            <button id="darkModeToggle">🌙 Dark Mode</button>
         </nav>
     </header>
-    <h1>Alemawit Woldu</h1>
-    <img src="images/image.png" alt="portriat of  Alemawit Woldu" width="200">
+    <section id="hero">
+        <div class="hero-content">
+            <img src="images/image.png" alt="Portrait of Alemawit Woldu">
+            <h1>Alemawit Woldu</h1>
+            <p>Web Developer | Creating User-Friendly Experiences</p>
+        </div>
+    </section>
     <section id="About">
-        <h2>About</h2>
-        <p>Hello! I'm Alemawit Woldu, a passionate web developer with experience in front-end technologies. I enjoy
-            creating user-friendly and visually appealing websites.</p>
+        <div class="about-content">
+            <h2>About Me</h2>
+            <p>
+                Hello! I'm Alemawit Woldu, a passionate web developer
+                with experience in front-end technologies. I enjoy
+                creating user-friendly and visually appealing websites.
+            </p>
+        </div>
     </section>
     <section id="Experience">
         <h2>Experience</h2>
         <ul>
             <li class="experience-item">
                 <div class="job-header">
-                    <h3>Front-End Developer at XYZ Company</h3>
-                    <span>2020 - Present</span>
+                    <h3>System Engineer at Malam Engineering</h3>
+                    <span>2017 - 2023</span>
                 </div>
-                <p>Develop and maintain responsive web applications.</p>
+                <p>Experienced in communication systems, telecommunications, and network connectivity.</p>
             </li>
             <li class="experience-item">
                 <div class="job-header">
-                    <h3>Web Developer Intern at ABC Agency</h3>
-                    <span>2019 - 2020</span>
+                    <h3>System Engineer at INSA</h3>
+                    <span>2014 - 2017</span>
                 </div>
-                <p>Assisted with building and maintaining websites.</p>
+                <p>Skilled in system maintenance, administration, and troubleshooting technical issues.</p>
+            </li>
+            <li class="experience-item">
+                <div class="job-header">
+                    <h3>IT Technician  at INSA</h3>
+                    <span>2010 - 2011</span>
+                </div>
+                <p>Experienced in hardware and software support, installation, and IT troubleshooting.</p>
             </li>
         </ul>
     </section>
+    <section id="Education">
+        <div class="education-container">
+            <h2>Education</h2>
+            <p class="education-intro">
+                My academic background and professional training.
+            </p>
+
+                                    <div class="education-card">
+                                        <div class="education-icon">
+                                            <i class="fa-solid fa-graduation-cap"></i>
+                                        </div>
+                                    
+                                        <div class="education-details">
+                                            <h3>Master of Science in Telecommunication Engineering</h3>
+                                            <p class="institution">Politecnico di Torino</p>
+                                            <span class="education-date">2013</span>
+                                        </div>
+                                    </div>
+    
+            <div class="education-card">
+                <div class="education-icon">
+                    <i class="fa-solid fa-graduation-cap"></i>
+                </div>
+    
+                <div class="education-details">
+                    <h3>Bachelor of Science in Electronics and Communication Engineering</h3>
+                    <p class="institution">Mekelle Institute of Technology</p>
+                    <span class="education-date">2010</span>
+                </div>
+            </div>
+    
+        </div>
+    </section>
+    
+    <section id="Skills">
+        <div class="skills-container">
+        <h2>Skills</h2>
+        <p class="skills-intro">
+            Technologies and tools I use to build responsive
+            and user-friendly web applications.
+        </p>
+        <ul>
+
+        </ul>
+        </div>
+    </section>
+    <section id="Projects">
+        <div class="projects-container">
+        <h2>Projects</h2>
+                <p class="projects-intro">
+                    Explore some of my projects and the technologies
+                    I use to build web applications.
+                </p>
+        <ul>
+
+        </ul>
+        </div>
+    </section>
     <section id="Connect">
+        <div class="connect-container">
         <h2>Connect</h2>
+        <p class="connect-intro">
+            I'd love to connect, collaborate, and discuss new opportunities.
+        </p>
         <ul>
             <li>
                 <a href="https://www.linkedin.com/in/alemawit-woldu" target="_blank" rel="noopener noreferrer"
                     aria-label="Visit my LinkedIn profile">
-                    <i class="fa-brands fa-linkedin"></i> LinkedIn
+                    <i class="fa-brands fa-linkedin"></i> <h3>LinkedIn</h3>
+                    <span>Professional network</span>
                 </a>
             </li>
             <li>
                 <a href="https://github.com/alemawit" target="_blank" rel="noopener noreferrer"
                     aria-label="Visit my GitHub profile">
-                    <i class="fa-brands fa-github"></i> GitHub
+                    <i class="fa-brands fa-github"></i> <h3>GitHub</h3>
+                    <span>Explore my code</span>
                 </a>
             </li>
             <li>
                 <a href="mailto:alemawit.woldu@gmail.com" aria-label="Send me an email">
-                    <i class="fa-solid fa-envelope"></i>Email
+                    <i class="fa-solid fa-envelope"></i>
+                    <h3>Email</h3>
+                    <span>Send me a message</span>
                 </a>
             </li>
         </ul>
-    </section>
-    <section id="Skills">
-        <h2>Skills</h2>
-        <ul>
-
-        </ul>
-    </section>
-    <section id="Projects">
-        <h2>Projects</h2>
-        <ul>
-
-        </ul>
+    </div>
     </section>
     <section id="LeaveAMessage">
+        <div class="message-container">
         <h2>Leave a Message</h2>
+        <p class="message-intro">
+            Have a question or want to work together?
+            I'd love to hear from you!
+        </p>
         <form name="leave_message">
             <label for="usersName">Name:</label>
-            <input id="usersName" type="text" name="usersName" required>
+            <input id="usersName" type="text" name="usersName"
+            placeholder="Your name" required>
             
             <label for="email">Email:</label>
-            <input id="email" type="email" name="usersEmail" required>
+            <input id="email" type="email" name="usersEmail"
+            placeholder="Your email address" required>
             
             <label for="usersMessage">Message:</label>
-            <textarea id="usersMessage" name="usersMessage" required></textarea>
+            <textarea id="usersMessage" name="usersMessage" 
+            placeholder="Write your message here..."
+            required></textarea>
             
-            <button type="submit">Submit</button>
+            <button type="submit">
+                <i class="fa-solid fa-paper-plane"></i>Send Message</button>
 
         </form>
-
+        </div>
     </section>
     <section id="messages">
         <h2>Messages</h2>

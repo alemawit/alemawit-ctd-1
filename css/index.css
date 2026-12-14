@@ -1,160 +1,821 @@
-/* change the background color  and font */
+/* Default colors */
+:root {
+    --background-color: #f0f5fa;
+    --section-color: white;
+    --text-color: #263445;
+    --heading-color: #173b57;
+}
+
+/* Dark mode colors */
+.dark-mode {
+    --background-color: #17212b;
+    --section-color: #263445;
+    --text-color: #e5e7eb;
+    --heading-color: white;
+}
+
+/* Apply colors */
 body {
-    background-color: #f0f0f0;
-    font-family: Arial, sans-serif;
+    background-color: var(--background-color);
+    color: var(--text-color);
 }
-/* header */
+
+
+h1, h2, h3, p {
+    color: var(--text-color);
+}
+/****** change the background color  and font *******/
+body {
+    /* background-color: #f0f0f0; */
+    font-family: 'Poppins', sans-serif;
+}
+
+
+/* Header */
 header {
-  position: sticky;
-  top: 0;
-  background-color: white;
-  z-index: 1000;
-  list-style: none;
-text-decoration: none;
-  
+    position: sticky;
+    top: 0;
+    background-color: var(--section-color);
+    z-index: 1000;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
 }
-/* remove the underline from the nav */
-#header-nav ul
-{
+
+/* Navigation container */
+#header-nav {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 25px;
+    padding: 15px;
+}
+
+/* Navigation links */
+#nav-links {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
     list-style: none;
+    padding: 0;
+    margin: 0;
 }
-#header-nav a
-{
+
+/* Individual links */
+#nav-links a {
     text-decoration: none;
+    color: var(--text-color);
+    font-weight: 500;
+    font-size: 15px;
+    padding: 8px 15px;
+    border-radius: 6px;
+    transition: all 0.3s ease;
+}
+
+/* Hover effect */
+#nav-links a:hover {
+    background-color: #ff7300ce;
+    color: white;
+}
+
+/* Dark mode button */
+#darkModeToggle {
+    padding: 8px 12px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    background-color: #2878a8;
+    color: white;
+}
+
+/* Hide hamburger on desktop */
+#menu-toggle {
+    display: none;
+    background: none;
+    border: none;
+    font-size: 25px;
+    cursor: pointer;
+    color: var(--text-color);
+}
+
+/* Mobile navigation */
+@media (max-width: 600px) {
+
+    #header-nav {
+        flex-direction: column;
+        align-items: flex-end;
+        gap: 10px;
+    }
+
+    /* Show hamburger */
+    #menu-toggle {
+        display: block;
+    }
+
+    /* Hide navigation links initially */
+    #nav-links {
+        display: none;
+        flex-direction: column;
+        align-items: flex-end;
+        gap: 15px;
+    }
+
+    /* Show navigation links when clicked */
+    #nav-links.active {
+        display: flex;
+    }
+}
+
+/****** image and name section *******/
+#hero {
+    position: relative;
+    background-image: url("../images/background.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    min-height: 500px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+/* Hero content */
+.hero-content {
+    padding: 30px;
+}
+
+/* Circular profile picture */
+.hero-content img {
+    position: absolute;
+    bottom: 20px;
+    left: 30px;
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 5px solid white;
+}
+
+/* Name */
+.hero-content h1 {
+    color: white;
+    font-size: 2.5em;
+    margin: 15px 0 5px;
+}
+
+/* Description */
+.hero-content p {
+    color: white;
+    font-size: 1.1em;
 }
 /* change the text color */
-h1, h2, p {
+/* h1, h2, p {
     color: #333;
-}
+} */
 /* add padding and margin between sections */
 section {
     padding: 10px;
     margin: 10px 0;
 }
-/* change the alignment of one section */
-section#About {
-    text-align: center;
+/********* About section ********/
+#About {
+    background-color: var(--background-color);
+    padding: 80px 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
 }
 
-/* change the font size ,weight and color of headings */
-h1 {
-    font-size: 2.5em;
-    font-weight: bold;
+/* About content */
+.about-content {
+    max-width: 800px;
+    background-color: var(--section-color);
+    padding: 40px;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
 }
-h2 {
+
+/* About heading */
+.about-content h2 {
+    color: var(--heading-color);
     font-size: 2em;
-    font-weight: bold;
+    margin-bottom: 20px;
 }
-/* transform the experience section in to a styled list */
+
+/* About paragraph */
+.about-content p {
+    color: var(--text-color);
+    font-size: 18px;
+    line-height: 1.8;
+}
+
+ /**** Experience section ******/
+#Experience {
+    background-color: var(--section-color);
+    padding: 80px 10%;
+}
+
+/* Main heading */
+#Experience h2 {
+    font-size: 2.3rem;
+    color: #173b57;
+    margin-bottom: 50px;
+    text-align: left;
+}
+
+/* Experience list */
 #Experience ul {
     list-style: none;
     padding: 0;
+    margin: 0;
+    max-width: 900px;
 }
 
+/* Timeline items */
 .experience-item {
-    margin-bottom: 25px;
+    position: relative;
+    padding: 0 0 45px 35px;
+    margin-left: 10px;
+    border-left: 2px solid #c5d9e8;
 }
 
+/* Timeline circles */
+.experience-item::before {
+    content: "";
+    position: absolute;
+    left: -9px;
+    top: 4px;
+    width: 16px;
+    height: 16px;
+    background-color: #2878a8;
+    border: 3px solid white;
+    border-radius: 50%;
+}
+
+/* Job title and date */
 .job-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
 }
 
 .job-header h3 {
+    color: #173b57;
+    font-size: 1.3rem;
     margin: 0;
 }
 
 .job-header span {
-    color: gray;
+    color: #2878a8;
+    font-size: 0.9rem;
+    font-weight: 600;
 }
 
+/* Description */
 .experience-item p {
-    margin-top: 10px;
+    color: #64748b;
+    font-size: 1rem;
+    line-height: 1.8;
+    margin-top: 12px;
 }
-/* transform the connect links */
-#Connect ul {
+
+/* Mobile layout */
+@media (max-width: 600px) {
+    #Experience {
+        padding: 50px 25px;
+    }
+
+    .job-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+    }
+}
+/******** Education Section ********/
+
+#Education {
+    background-color: var(--section-color);
+    padding: 80px 10%;
+}
+
+.education-container {
+    max-width: 1000px;
+    margin: auto;
+}
+
+#Education h2 {
+    text-align: center;
+    color: var(--heading-color);
+    font-size: 2.2rem;
+    margin-bottom: 10px;
+}
+
+.education-intro {
+    text-align: center;
+    color: var(--text-color);
+    margin-bottom: 40px;
+}
+
+.education-card {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    background-color: var(--background-color);
+    padding: 25px;
+    margin-bottom: 20px;
+    border-radius: 12px;
+    border: 1px solid #dce3eb;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    transition: transform 0.3s ease;
+}
+
+.education-card:hover {
+    transform: translateY(-5px);
+}
+
+.education-icon {
+    min-width: 65px;
+    height: 65px;
+    background-color: #2878a8;
+    color: white;
+    border-radius: 50%;
     display: flex;
     justify-content: center;
     align-items: center;
-    gap: 30px;
+}
+
+.education-icon i {
+    font-size: 28px;
+}
+
+.education-details h3 {
+    color: var(--heading-color);
+    margin: 0 0 10px;
+    font-size: 18px;
+}
+
+.education-details .institution {
+    color: var(--text-color);
+    margin: 5px 0;
+}
+
+.education-date {
+    color: #2878a8;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+@media (max-width: 600px) {
+    #Education {
+        padding: 50px 20px;
+    }
+
+    .education-card {
+        align-items: flex-start;
+        gap: 15px;
+        padding: 20px;
+    }
+
+    .education-icon {
+        min-width: 50px;
+        height: 50px;
+    }
+
+    .education-icon i {
+        font-size: 22px;
+    }
+}
+
+/******** Connect Section ********/
+
+#Connect {
+    background-color: var(--background-color);
+    padding: 80px 10%;
+}
+
+.connect-container {
+    max-width: 1000px;
+    margin: auto;
+}
+
+#Connect h2 {
+    text-align: center;
+    color: var(--heading-color);
+    font-size: 2.2rem;
+    margin-bottom: 10px;
+}
+
+.connect-intro {
+    text-align: center;
+    color: var(--text-color);
+    margin-bottom: 40px;
+}
+
+#Connect ul {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
     list-style: none;
     padding: 0;
 }
 
 #Connect li {
-    margin: 0;
+    background-color: var(--section-color);
+    border: 1px solid #dce3eb;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+#Connect li:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
 }
 
 #Connect a {
-    text-decoration: none;
     display: flex;
+    flex-direction: column;
     align-items: center;
-    gap: 8px;
-}
-/* styling the skills section */
-#Skills ul {
-    display: flex;
-    flex-wrap: wrap;
+    text-align: center;
     gap: 10px;
-    list-style: none;
-    padding: 0;
+    padding: 30px 15px;
+    text-decoration: none;
+    color: var(--text-color);
 }
 
+#Connect a i {
+    font-size: 38px;
+}
+
+#Connect a h3 {
+    color: var(--heading-color);
+    margin: 5px 0;
+}
+
+#Connect a span {
+    color: var(--text-color);
+    font-size: 14px;
+}
+
+#Connect a:hover h3 {
+    color: #2878a8;
+}
+
+@media (max-width: 600px) {
+    #Connect {
+        padding: 50px 20px;
+    }
+
+    #Connect ul {
+        grid-template-columns: 1fr;
+    }
+}
+
+/******** Skills Section ********/
+
+#Skills {
+    background-color: var(--background-color);
+    padding: 70px 10%;
+}
+
+.skills-container {
+    max-width: 1000px;
+    margin: auto;
+}
+
+#Skills h2 {
+    color: var(--heading-color);
+    font-size: 2.2rem;
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.skills-intro {
+    text-align: center;
+    color: var(--text-color);
+    margin-bottom: 40px;
+    line-height: 1.7;
+}
+
+/* Skills grid */
+#Skills ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 20px;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+/* Individual skill cards */
 #Skills li {
-    background-color: #0059ffad;
-    color: white;
-    padding: 5px 10px;
-    border-radius: 5px;
+    background-color: var(--section-color);
+    color: var(--text-color);
+    padding: 25px 15px;
+    text-align: center;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 600;
+    border: 1px solid #cbd5e1;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+#Skills li {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+}
+
+#Skills li i {
+    font-size: 35px;
+}
+
+/* Hover effect */
+#Skills li:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.12);
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+    #Skills {
+        padding: 50px 20px;
+    }
+
+    #Skills ul {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+}
+
+
+
+/********** Leave Message Section  **********/
+#LeaveAMessage input,
+#LeaveAMessage textarea {
+    background-color: var(--background-color);
+    color: var(--text-color);
+    border: 1px solid #999;
 } 
-/* style the message form fields and buttons */
+/******** Leave a Message Section ********/
+
+#LeaveAMessage {
+    background-color: var(--background-color);
+    padding: 80px 20px;
+}
+
+.message-container {
+    max-width: 650px;
+    margin: auto;
+    background-color: var(--section-color);
+    padding: 40px;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+}
+
+#LeaveAMessage h2 {
+    text-align: center;
+    color: var(--heading-color);
+    font-size: 2rem;
+    margin-bottom: 10px;
+}
+
+.message-intro {
+    text-align: center;
+    color: var(--text-color);
+    margin-bottom: 30px;
+    line-height: 1.7;
+}
+
 #LeaveAMessage form {
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: 12px;
 }
 
 #LeaveAMessage label {
-    font-weight: bold;
+    color: var(--heading-color);
+    font-weight: 600;
 }
 
 #LeaveAMessage input,
 #LeaveAMessage textarea {
-    padding: 5px;
-    border: 1px solid #ccc;
-    border-radius: 5px;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 13px 15px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    background-color: var(--background-color);
+    color: var(--text-color);
+    font-family: inherit;
+    font-size: 15px;
+}
+
+#LeaveAMessage input:focus,
+#LeaveAMessage textarea:focus {
+    outline: none;
+    border-color: #2878a8;
+    box-shadow: 0 0 0 3px rgba(40, 120, 168, 0.15);
+}
+
+#LeaveAMessage textarea {
+    resize: vertical;
 }
 
 #LeaveAMessage button {
-    background-color: #0059ffad;
+    margin-top: 10px;
+    padding: 14px;
+    background-color: #2878a8;
     color: white;
     border: none;
-    padding: 10px 20px;
-    border-radius: 5px;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 600;
     cursor: pointer;
+    transition: background-color 0.3s ease;
 }
 
 #LeaveAMessage button:hover {
-    background-color: #0059ff;
+    background-color: #173b57;
 }
-/* styling the projects section */
+
+@media (max-width: 600px) {
+    .message-container {
+        padding: 25px 20px;
+    }
+}
+/********* Projects section ********/
+
 #Projects {
-    background-color: #f9f9f9;
-    padding: 20px;
-    margin: 20px 0;
+    background-color: var(--background-color);
+    padding: 80px 10%;
 }
-/* flex in 3 columns */
+
+.projects-container {
+    max-width: 1100px;
+    margin: auto;
+}
+
+#Projects h2 {
+    text-align: center;
+    font-size: 2.2rem;
+    color: var(--heading-color);
+    margin-bottom: 15px;
+}
+
+.projects-intro {
+    text-align: center;
+    color: var(--text-color);
+    margin-bottom: 40px;
+    line-height: 1.7;
+}
+
+/* Project cards */
 #Projects ul {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    column-gap: 20px;
-    row-gap: 15px;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 25px;
     list-style: none;
     padding: 0;
 }
-/* media queries */
-@media (max-width: 768px) {
-    #Projects ul {
-        grid-template-columns: repeat(1, 1fr);
+
+#Projects li {
+    background-color: var(--section-color);
+    padding: 25px;
+    border-radius: 12px;
+    border: 1px solid #dce3eb;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+#Projects li:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+}
+
+#Projects li a {
+    color: var(--heading-color);
+    font-weight: 600;
+    font-size: 17px;
+    text-decoration: none;
+}
+
+#Projects li a:hover {
+    color: #2878a8;
+}
+
+@media (max-width: 600px) {
+    #Projects {
+        padding: 50px 20px;
     }
+}
+/******** Messages Section ********/
+
+#messages {
+    background-color: var(--background-color);
+    padding: 60px 10%;
+}
+
+#messages h2 {
+    color: var(--heading-color);
+    text-align: center;
+    font-size: 2rem;
+    margin-bottom: 30px;
+}
+
+#messages ul {
+    max-width: 800px;
+    margin: auto;
+    padding: 0;
+    list-style: none;
+}
+
+#messages li {
+    background-color: var(--section-color);
+    border: 1px solid #dce3eb;
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 15px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+/* Sender name */
+#messages li a {
+    color: var(--heading-color);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+#messages li a:hover {
+    color: #2878a8;
+    text-decoration: underline;
+}
+
+/* Message text */
+#messages li span {
+    color: var(--text-color);
+    flex: 1;
+    line-height: 1.6;
+}
+
+/* Edit and Remove buttons */
+#messages li button {
+    padding: 8px 14px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-family: inherit;
+    font-weight: 500;
+}
+
+/* Edit button */
+#messages li button:last-child {
+    background-color: #2878a8;
+    color: white;
+}
+
+/* Remove button */
+#messages li button:nth-last-child(2) {
+    background-color: #dc3545;
+    color: white;
+}
+
+#messages li button:hover {
+    opacity: 0.85;
+}
+
+/* Mobile layout */
+@media (max-width: 600px) {
+    #messages {
+        padding: 50px 20px;
+    }
+
+    #messages li {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+/******** Footer ********/
+
+footer {
+    background-color: #173b57;
+    padding: 25px 20px;
+    text-align: center;
+    margin-top: 0;
+}
+
+footer p {
+    color: white;
+    font-size: 14px;
+    margin: 0;
 }
