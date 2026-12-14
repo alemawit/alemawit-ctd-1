@@ -1,57 +1,44 @@
 // ********** dark mode start **********
-const darkModeToggle = document.getElementById("darkModeToggle");
 
 darkModeToggle.addEventListener("click", function () {
-  document.body.classList.toggle("dark-mode");
+  const isDarkMode = document.body.classList.toggle("dark-mode");
 
-  if (document.body.classList.contains("dark-mode")) {
-    darkModeToggle.innerText = "☀️ Light Mode";
-  } else {
-    darkModeToggle.innerText = "🌙 Dark Mode";
-  }
+  darkModeToggle.innerText = isDarkMode ? "☀️ Light Mode" : "🌙 Dark Mode";
 });
-// ********** dark mode end ************
+
 //***********/ Hamburger menu ************
 
 const menuToggle = document.getElementById("menu-toggle");
 const navLinks = document.getElementById("nav-links");
 
 menuToggle.addEventListener("click", function () {
-  navLinks.classList.toggle("active");
+  const isOpen = navLinks.classList.toggle("active");
 
-  if (navLinks.classList.contains("active")) {
-    menuToggle.innerHTML = '<i class="fa-solid fa-xmark"></i>';
-    menuToggle.setAttribute("aria-expanded", "true");
-    menuToggle.setAttribute("aria-label", "Close navigation menu");
-  } else {
-    menuToggle.innerHTML = '<i class="fa-solid fa-bars"></i>';
-    menuToggle.setAttribute("aria-expanded", "false");
-    menuToggle.setAttribute("aria-label", "Open navigation menu");
-  }
+  menuToggle.innerHTML = isOpen
+    ? '<i class="fa-solid fa-xmark"></i>'
+    : '<i class="fa-solid fa-bars"></i>';
+
+  menuToggle.setAttribute("aria-expanded", isOpen);
+  menuToggle.setAttribute(
+    "aria-label",
+    isOpen ? "Close navigation menu" : "Open navigation menu",
+  );
 });
 // Close mobile menu after clicking a navigation link
 const links = navLinks.querySelectorAll("a");
 
-links.forEach(function (link) {
-    link.addEventListener("click", function () {
-        navLinks.classList.remove("active");
+function closeMenu() {
+  navLinks.classList.remove("active");
 
-        menuToggle.innerHTML = '<i class="fa-solid fa-bars"></i>';
-        menuToggle.setAttribute("aria-expanded", "false");
-        menuToggle.setAttribute("aria-label", "Open navigation menu");
-    });
+  menuToggle.innerHTML = '<i class="fa-solid fa-bars"></i>';
+  menuToggle.setAttribute("aria-expanded", "false");
+  menuToggle.setAttribute("aria-label", "Open navigation menu");
+}
+links.forEach(function (link) {
+  link.addEventListener("click", closeMenu);
 });
 
-const today = new Date();
-const thisYear = today.getFullYear();
-//add footer element to the page
-const footer = document.createElement("footer");
-const copyright = document.createElement("p");
-copyright.innerHTML = `© ${thisYear} Alemawit Woldu. All rights reserved.`;
-footer.appendChild(copyright);
-document.body.appendChild(footer);
-
-// skills section
+// ********* skills section **********
 const skills = [
   { name: "HTML", icon: "fa-brands fa-html5", color: "#E34F26" },
   { name: "CSS", icon: "fa-brands fa-css3-alt", color: "#1572B6" },
@@ -75,8 +62,72 @@ for (let i = 0; i < skills.length; i++) {
   skill.appendChild(skillName);
 
   skillsList.appendChild(skill);
-}
-// handle message form submit
+} 
+  // ********** GitHub API **********
+  
+    fetch("https://api.github.com/users/alemawit/repos", {
+      method: "GET",
+    })
+      .then((response) => {
+        if (!response.ok) {
+          throw new Error("Failed to fetch GitHub repositories");
+        }
+        return response.json();
+      })
+      .then((data) => {
+        // Store the repositories
+        const repositories = data;
+
+        console.log(repositories);
+
+        const projectSection = document.getElementById("Projects");
+        const projectList = projectSection.querySelector("ul");
+
+        for (let i = 0; i < repositories.length; i++) {
+          // Create project card
+          const project = document.createElement("li");
+
+          // Create GitHub icon
+          const icon = document.createElement("i");
+          icon.className = "fa-brands fa-github";
+
+          // Create project name
+          const projectName = document.createElement("h3");
+          projectName.innerText = repositories[i].name;
+
+          // Create project description
+          const description = document.createElement("p");
+          description.innerText =
+            repositories[i].description || "No description available.";
+
+          // Create programming language
+          const language = document.createElement("span");
+          language.innerText = repositories[i].language || "Not specified";
+
+          // Create GitHub link
+          const link = document.createElement("a");
+          link.href = repositories[i].html_url;
+          link.innerText = "View on GitHub";
+          link.target = "_blank";
+          link.rel = "noopener noreferrer";
+
+          // Add elements to project card
+          project.appendChild(icon);
+          project.appendChild(projectName);
+          project.appendChild(description);
+          project.appendChild(language);
+          project.appendChild(link);
+
+          // Add project card to the page
+          projectList.appendChild(project);
+        }
+      })
+      .catch((error) => {
+        console.error("Error fetching GitHub projects:", error);
+      });
+
+//********** handle message form submit ***********
+
 const messageForm = document.querySelector("form[name='leave_message']");
 messageForm.addEventListener("submit", function (event) {
   event.preventDefault();
@@ -121,7 +172,7 @@ messageForm.addEventListener("submit", function (event) {
   });
   newMessage.appendChild(editButton);
   messageList.appendChild(newMessage);
-   messageSection.style.display = "block";
+  messageSection.style.display = "block";
    messageForm.reset();
 });
 // Hide the #messages section, including the Messages header(h2), when the list is empty
@@ -132,83 +183,14 @@ if (messageList.children.length === 0) {
 } else {
   messageSection.style.display = "block";
 }
-//fetch API
-//using get request to fetch the data from the GitHub API
 
-// fetch("https://api.github.com/users/alemawit/repos" , {
-//     method: "GET",
-// })
-//   .then((response) => response.json())
-//   .then((data) => {
-//     //parse the data
-//     const repositories = data;
-//     console.log(repositories);
-//     const projectSection = document.getElementById("Projects");
-//     const projectList = projectSection.querySelector("ul");
-//     for (let i = 0; i < repositories.length; i++) {
-//       const project = document.createElement("li");
-//       project.innerText = repositories[i].name;
-//       projectList.appendChild(project);
-//     }
 
-//   })
-//   .catch((error) => {
-//     console.error("Error fetching GitHub projects:", error);
-//   });
-fetch("https://api.github.com/users/alemawit/repos", {
-    method: "GET",
-})
-.then((response) => response.json())
-.then((data) => {
-    // Store the repositories
-    const repositories = data;
 
-    console.log(repositories);
-
-    const projectSection = document.getElementById("Projects");
-    const projectList = projectSection.querySelector("ul");
-
-    for (let i = 0; i < repositories.length; i++) {
-
-        // Create project card
-        const project = document.createElement("li");
-
-        // Create GitHub icon
-        const icon = document.createElement("i");
-        icon.className = "fa-brands fa-github";
-
-        // Create project name
-        const projectName = document.createElement("h3");
-        projectName.innerText = repositories[i].name;
-
-        // Create project description
-        const description = document.createElement("p");
-        description.innerText =
-            repositories[i].description || "No description available.";
-
-        // Create programming language
-        const language = document.createElement("span");
-        language.innerText =
-            repositories[i].language || "Not specified";
-
-        // Create GitHub link
-        const link = document.createElement("a");
-        link.href = repositories[i].html_url;
-        link.innerText = "View on GitHub";
-        link.target = "_blank";
-        link.rel = "noopener noreferrer";
-
-        // Add elements to project card
-        project.appendChild(icon);
-        project.appendChild(projectName);
-        project.appendChild(description);
-        project.appendChild(language);
-        project.appendChild(link);
-
-        // Add project card to the page
-        projectList.appendChild(project);
-    }
-})
-.catch((error) => {
-    console.error("Error fetching GitHub projects:", error);
-});
+  // ******** Footer Section **********
+  const today = new Date();
+  const thisYear = today.getFullYear();
+  const footer = document.createElement("footer");
+  const copyright = document.createElement("p");
+  copyright.innerHTML = `© ${thisYear} Alemawit Woldu. All rights reserved.`;
+  footer.appendChild(copyright);
+  document.body.appendChild(footer);

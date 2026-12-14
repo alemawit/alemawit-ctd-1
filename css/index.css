@@ -14,24 +14,23 @@
     --heading-color: white;
 }
 
-/* Apply colors */
+
+/****** change the background color  and font *******/
+* {
+    box-sizing: border-box;
+}
 body {
+    /* background-color: #f0f0f0; */
     background-color: var(--background-color);
     color: var(--text-color);
+    font-family: 'Poppins', sans-serif;
 }
-
-
 h1, h2, h3, p {
     color: var(--text-color);
 }
-/****** change the background color  and font *******/
-body {
-    /* background-color: #f0f0f0; */
-    font-family: 'Poppins', sans-serif;
-}
 
 
-/* Header */
+/********* Header ***********/
 header {
     position: sticky;
     top: 0;
@@ -77,7 +76,7 @@ header {
     color: white;
 }
 
-/* Dark mode button */
+/******* Dark mode button *********/
 #darkModeToggle {
     padding: 8px 12px;
     border: none;
@@ -87,7 +86,7 @@ header {
     color: white;
 }
 
-/* Hide hamburger on desktop */
+/******** Hide hamburger on desktop **********/
 #menu-toggle {
     display: none;
     background: none;
@@ -98,7 +97,7 @@ header {
 }
 
 /* Mobile navigation */
-@media (max-width: 600px) {
+@media (max-width: 769px) {
 
     #header-nav {
         flex-direction: column;
@@ -169,15 +168,8 @@ header {
     color: white;
     font-size: 1.1em;
 }
-/* change the text color */
-/* h1, h2, p {
-    color: #333;
-} */
-/* add padding and margin between sections */
-section {
-    padding: 10px;
-    margin: 10px 0;
-}
+
+
 /********* About section ********/
 #About {
     background-color: var(--background-color);
@@ -214,13 +206,13 @@ section {
  /**** Experience section ******/
 #Experience {
     background-color: var(--section-color);
-    padding: 80px 10%;
+    /* padding: 80px 10%; */
 }
 
 /* Main heading */
 #Experience h2 {
     font-size: 2.3rem;
-    color: #173b57;
+    color: var(--heading-color);
     margin-bottom: 50px;
     text-align: left;
 }
@@ -264,7 +256,7 @@ section {
 }
 
 .job-header h3 {
-    color: #173b57;
+    color: var(--heading-color);
     font-size: 1.3rem;
     margin: 0;
 }
@@ -389,6 +381,146 @@ section {
         font-size: 22px;
     }
 }
+/******** Skills Section ********/
+
+#Skills {
+    background-color: var(--background-color);
+    padding: 70px 10%;
+}
+
+.skills-container {
+    max-width: 1000px;
+    margin: auto;
+}
+
+#Skills h2 {
+    color: var(--heading-color);
+    font-size: 2.2rem;
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.skills-intro {
+    text-align: center;
+    color: var(--text-color);
+    margin-bottom: 40px;
+    line-height: 1.7;
+}
+
+/* Skills grid */
+#Skills ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 20px;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+/* Individual skill cards */
+#Skills li {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+
+    background-color: var(--section-color);
+    color: var(--text-color);
+    padding: 25px 15px;
+    text-align: center;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 600;
+    border: 1px solid #cbd5e1;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+#Skills li i {
+    font-size: 35px;
+}
+
+/* Hover effect */
+#Skills li:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.12);
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+    #Skills {
+        padding: 50px 20px;
+    }
+
+    #Skills ul {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+}
+/********* Projects section ********/
+
+#Projects {
+    background-color: var(--background-color);
+    padding: 80px 10%;
+}
+
+.projects-container {
+    max-width: 1100px;
+    margin: auto;
+}
+
+#Projects h2 {
+    text-align: center;
+    font-size: 2.2rem;
+    color: var(--heading-color);
+    margin-bottom: 15px;
+}
+
+.projects-intro {
+    text-align: center;
+    color: var(--text-color);
+    margin-bottom: 40px;
+    line-height: 1.7;
+}
+
+/* Project cards */
+#Projects ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 25px;
+    list-style: none;
+    padding: 0;
+}
+
+#Projects li {
+    background-color: var(--section-color);
+    padding: 25px;
+    border-radius: 12px;
+    border: 1px solid #dce3eb;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+#Projects li:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+}
+
+#Projects li a {
+    color: var(--heading-color);
+    font-weight: 600;
+    font-size: 17px;
+    text-decoration: none;
+}
+
+#Projects li a:hover {
+    color: #2878a8;
+}
+
+@media (max-width: 600px) {
+    #Projects {
+        padding: 50px 20px;
+    }
+}
 
 /******** Connect Section ********/
 
@@ -475,93 +607,20 @@ section {
     }
 }
 
-/******** Skills Section ********/
-
-#Skills {
-    background-color: var(--background-color);
-    padding: 70px 10%;
-}
-
-.skills-container {
-    max-width: 1000px;
-    margin: auto;
-}
-
-#Skills h2 {
-    color: var(--heading-color);
-    font-size: 2.2rem;
-    text-align: center;
-    margin-bottom: 10px;
-}
-
-.skills-intro {
-    text-align: center;
-    color: var(--text-color);
-    margin-bottom: 40px;
-    line-height: 1.7;
-}
-
-/* Skills grid */
-#Skills ul {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-    gap: 20px;
-    list-style: none;
-    padding: 0;
-    margin: 0;
-}
-
-/* Individual skill cards */
-#Skills li {
-    background-color: var(--section-color);
-    color: var(--text-color);
-    padding: 25px 15px;
-    text-align: center;
-    border-radius: 12px;
-    font-size: 16px;
-    font-weight: 600;
-    border: 1px solid #cbd5e1;
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
-}
-#Skills li {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 12px;
-}
-
-#Skills li i {
-    font-size: 35px;
-}
-
-/* Hover effect */
-#Skills li:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.12);
-}
-
-/* Mobile */
-@media (max-width: 600px) {
-    #Skills {
-        padding: 50px 20px;
-    }
-
-    #Skills ul {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 12px;
-    }
-}
-
-
-
 /********** Leave Message Section  **********/
+
 #LeaveAMessage input,
 #LeaveAMessage textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 13px 15px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
     background-color: var(--background-color);
     color: var(--text-color);
-    border: 1px solid #999;
-} 
-/******** Leave a Message Section ********/
+    font-family: inherit;
+    font-size: 15px;
+}
 
 #LeaveAMessage {
     background-color: var(--background-color);
@@ -602,18 +661,6 @@ section {
     font-weight: 600;
 }
 
-#LeaveAMessage input,
-#LeaveAMessage textarea {
-    width: 100%;
-    box-sizing: border-box;
-    padding: 13px 15px;
-    border: 1px solid #cbd5e1;
-    border-radius: 8px;
-    background-color: var(--background-color);
-    color: var(--text-color);
-    font-family: inherit;
-    font-size: 15px;
-}
 
 #LeaveAMessage input:focus,
 #LeaveAMessage textarea:focus {
@@ -649,71 +696,7 @@ section {
         padding: 25px 20px;
     }
 }
-/********* Projects section ********/
 
-#Projects {
-    background-color: var(--background-color);
-    padding: 80px 10%;
-}
-
-.projects-container {
-    max-width: 1100px;
-    margin: auto;
-}
-
-#Projects h2 {
-    text-align: center;
-    font-size: 2.2rem;
-    color: var(--heading-color);
-    margin-bottom: 15px;
-}
-
-.projects-intro {
-    text-align: center;
-    color: var(--text-color);
-    margin-bottom: 40px;
-    line-height: 1.7;
-}
-
-/* Project cards */
-#Projects ul {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-    gap: 25px;
-    list-style: none;
-    padding: 0;
-}
-
-#Projects li {
-    background-color: var(--section-color);
-    padding: 25px;
-    border-radius: 12px;
-    border: 1px solid #dce3eb;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
-}
-
-#Projects li:hover {
-    transform: translateY(-6px);
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
-}
-
-#Projects li a {
-    color: var(--heading-color);
-    font-weight: 600;
-    font-size: 17px;
-    text-decoration: none;
-}
-
-#Projects li a:hover {
-    color: #2878a8;
-}
-
-@media (max-width: 600px) {
-    #Projects {
-        padding: 50px 20px;
-    }
-}
 /******** Messages Section ********/
 
 #messages {
