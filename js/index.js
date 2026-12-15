@@ -154,6 +154,9 @@ messageForm.addEventListener("submit", function (event) {
   removeButton.addEventListener("click", function () {
     const entry = removeButton.parentNode;
     entry.remove();
+     if (messageList.children.length === 0) {
+       messageSection.style.display = "none";
+     }
   });
   newMessage.appendChild(removeButton);
 

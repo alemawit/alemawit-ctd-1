@@ -173,7 +173,7 @@ header {
 /********* About section ********/
 #About {
     background-color: var(--background-color);
-    padding: 80px 20px;
+    padding: 60px 10px;
     display: flex;
     justify-content: center;
     align-items: center;
@@ -206,7 +206,7 @@ header {
  /**** Experience section ******/
 #Experience {
     background-color: var(--section-color);
-    /* padding: 80px 10%; */
+    padding: 60px 10%;
 }
 
 /* Main heading */
@@ -219,6 +219,9 @@ header {
 
 /* Experience list */
 #Experience ul {
+
+    display: flex;
+    flex-direction: column;
     list-style: none;
     padding: 0;
     margin: 0;
@@ -269,7 +272,7 @@ header {
 
 /* Description */
 .experience-item p {
-    color: #64748b;
+    color: var(--text-color);
     font-size: 1rem;
     line-height: 1.8;
     margin-top: 12px;
@@ -291,7 +294,7 @@ header {
 
 #Education {
     background-color: var(--section-color);
-    padding: 80px 10%;
+    padding: 40px 10%;
 }
 
 .education-container {
@@ -385,7 +388,7 @@ header {
 
 #Skills {
     background-color: var(--background-color);
-    padding: 70px 10%;
+    padding: 40px 10%;
 }
 
 .skills-container {
